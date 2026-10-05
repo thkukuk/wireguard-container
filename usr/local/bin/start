@@ -36,12 +36,6 @@ terminate() {
     fi
 }
 
-stop_export_metrics() {
-    terminate prometheus_wireguard_exporter
-}
-
-
-
 setup_wg0_conf() {
 	echo "Initialize wireguard config - /etc/wireguard/wg0.conf"
 
@@ -96,10 +90,6 @@ wireguard_down() {
 }
 
 quit () {
-    if [ "$EXPORT_METRICS" = "1" ]; then
-	echo "Stopping exporting metrics"
-	stop_export_metrics
-    fi
     echo "Stopping wireguard"
     wireguard_down
     exit 0
@@ -117,10 +107,6 @@ fi
 trap quit TERM INT QUIT
 
 wireguard_up
-if [ "$EXPORT_METRICS" = "1" ]; then
-    /usr/bin/prometheus_wireguard_exporter &
-fi
-
 while inotifywait -e modify -e create /etc/wireguard
 do
   wireguard_down
