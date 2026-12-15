@@ -122,10 +122,6 @@ configure wireguard at startup:
 
 ## Additonal informations
 
-### Prometheus exporter
-
-If the environment variable `EXPORT_METRICS=1` is set and the port `9586` is exposed, a metrics file for Prometheus can be accessed at `http://0.0.0.0:9586`.
-
 ### NetworkManager
 
 The easiest way to manage the wireguard tunnel with NetworkManager is:

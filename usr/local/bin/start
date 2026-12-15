@@ -4,8 +4,6 @@ DEBUG=${DEBUG:-"0"}
 
 [ "${DEBUG}" = "1" ] && set -x
 
-EXPORT_METRICS=${EXPORT_METRICS:-"0"}
-
 export PATH=/usr/local/bin:/usr/sbin:/sbin:${PATH}
 
 # Create files with secure permissions
